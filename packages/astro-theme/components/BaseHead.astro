@@ -70,7 +70,50 @@ const gtmScript =
 />
 
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type={faviconType} href={favicon} />
+{
+	product?.id === "browserpod" ? (
+		<>
+			{/*
+				Kept identical to browserpod.io's Head.astro (LeaningTech repo).
+				Files are named after the browser mode they're shown in.
+				`_light-mode` (dark logo) is the default, `_dark-mode` (white logo)
+				is swapped in for dark mode. The PNG is the fallback for browsers
+				without SVG favicons (older Safari). `media` alone isn't honored
+				everywhere, so the script swaps the hrefs and follows live theme
+				changes.
+			*/}
+			<link
+				rel="alternate icon"
+				type="image/png"
+				sizes="64x64"
+				href="/favicon-64_light-mode.png"
+				data-favicon-png
+			/>
+			<link
+				rel="icon"
+				type="image/svg+xml"
+				href="/favicon_light-mode.svg"
+				data-favicon-svg
+			/>
+			<script is:inline>
+				(() => {
+					const mq = window.matchMedia("(prefers-color-scheme: dark)");
+					const png = document.querySelector("link[data-favicon-png]");
+					const svg = document.querySelector("link[data-favicon-svg]");
+					const apply = () => {
+						const mode = mq.matches ? "dark-mode" : "light-mode";
+						png.href = `/favicon-64_${mode}.png`;
+						svg.href = `/favicon_${mode}.svg`;
+					};
+					apply();
+					mq.addEventListener("change", apply);
+				})();
+			</script>
+		</>
+	) : (
+		<link rel="icon" type={faviconType} href={favicon} />
+	)
+}
 <meta name="generator" content={Astro.generator} />
 <link rel="sitemap" href={sitemapHref} />
 
