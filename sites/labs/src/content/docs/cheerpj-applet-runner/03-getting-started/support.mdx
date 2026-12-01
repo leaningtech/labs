@@ -1,0 +1,50 @@
+---
+title: Support
+description: Get help with the CheerpJ browser extension for applets
+---
+
+import LinkButton from "@leaningtech/astro-theme/components/LinkButton.astro";
+
+If an applet doesn't run as it should, this page tells you where to get help.
+
+## Quick checks
+
+- **Is the extension enabled?** Check `chrome://extensions` or `edge://extensions`.
+- **Is it turned on for this website?** Click the extension's icon and make sure **Enable for this domain** is on.
+- **Does the page contain an applet?** The page must actually load a Java applet.
+
+For more checks, see [how to debug the extension](/docs/cheerpj-applet-runner/guides/debug-builds).
+
+## Report a bug
+
+Did you hit an error, or is your applet still not working as it should after following the [debug guide](/docs/cheerpj-applet-runner/guides/debug-builds)? Report it on GitHub. Use **Report a Bug** in the extension's popup, or open an issue directly:
+
+<LinkButton
+	type="primary"
+	href="https://github.com/leaningtech/cheerpj-applet-runner/issues/new/choose"
+	iconLeft="fa-brands:github"
+	label="Open an issue on GitHub"
+	target="_blank"
+/>
+
+You can also create a bug report in the `#support` channel on [Discord](https://discord.leaningtech.com/) with the **CheerpJ** tag.
+
+GitHub issues and Discord are both public. If you can't share details of your applet or logs publicly, email appletrunner@leaningtech.com instead.
+
+### Include logs in your bug report
+
+Logs help us find the problem much faster. If your applet isn't publicly available, we can't reproduce the problem ourselves, so please include logs in your bug report. [How to debug the extension](/docs/cheerpj-applet-runner/guides/debug-builds#collect-the-logs) shows how to turn on debug mode and save the console log and a HAR file.
+
+*HAR files can contain sensitive information. If you can't share them in a public bug report, you can also send them to appletrunner@leaningtech.com.*
+
+## Join the community
+
+Have a quick question, or want to show off an applet running with the CheerpJ Applet Runner? Join us on Discord, where you can chat with our team and our active community.
+
+<LinkButton
+	type="discord"
+	href="https://discord.leaningtech.com/"
+	iconLeft="fa-brands:discord"
+	label="Join our Discord server"
+	target="_blank"
+/>
