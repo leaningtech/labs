@@ -55,6 +55,20 @@ if (isBlogPost && !plausibleDomains.includes("labs.leaningtech.com"))
 const gtmScript =
 	gtmId &&
 	`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`;
+
+// Swap the favicon for dark/light mode.
+const faviconSwapScript = `(() => {
+	const mq = window.matchMedia("(prefers-color-scheme: dark)");
+	const png = document.querySelector("link[data-favicon-png]");
+	const svg = document.querySelector("link[data-favicon-svg]");
+	const apply = () => {
+		const mode = mq.matches ? "dark-mode" : "light-mode";
+		png.href = "/favicon-64_" + mode + ".png";
+		svg.href = "/favicon_" + mode + ".svg";
+	};
+	apply();
+	mq.addEventListener("change", apply);
+})();`;
 ---
 
 <meta charset="utf-8" />
@@ -95,20 +109,7 @@ const gtmScript =
 				href="/favicon_light-mode.svg"
 				data-favicon-svg
 			/>
-			<script is:inline>
-				(() => {
-					const mq = window.matchMedia("(prefers-color-scheme: dark)");
-					const png = document.querySelector("link[data-favicon-png]");
-					const svg = document.querySelector("link[data-favicon-svg]");
-					const apply = () => {
-						const mode = mq.matches ? "dark-mode" : "light-mode";
-						png.href = `/favicon-64_${mode}.png`;
-						svg.href = `/favicon_${mode}.svg`;
-					};
-					apply();
-					mq.addEventListener("change", apply);
-				})();
-			</script>
+			<script is:inline set:html={faviconSwapScript} />
 		</>
 	) : (
 		<link rel="icon" type={faviconType} href={favicon} />
