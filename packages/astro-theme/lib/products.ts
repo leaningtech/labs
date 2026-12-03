@@ -128,7 +128,9 @@ export const products: { [product in Product]: ProductData } = {
 		logotype: browserpodLogotype,
 		// browserpod.io serves these assets at its root, and the docs are on the
 		// same domain (browserpod.io/docs), so root-absolute paths resolve.
-		favicon: "/favicon.png",
+		// The light/dark favicon swap itself lives in BaseHead.astro, mirroring
+		// browserpod.io's Head.astro.
+		favicon: "/favicon_light-mode.svg",
 		ogImage: "/OpenGraph.jpg",
 		subtitle: "Run Code Sandboxes in your browser",
 		description:
