@@ -31,8 +31,7 @@ import BlogPostCardSet from "@leaningtech/astro-theme/components/BlogPostCardSet
 				<p class="text-lg text-balance text-white text-center sm:text-left">
 					CheerpX is a JavaScript library that enables secure <b
 						>client-side execution of x86 binaries</b
-					> on any browser. Currently available only on its beta version and developed
-					by Leaning Technologies.
+					> on any browser, developed by Leaning Technologies.
 				</p>
 				<div class="flex gap-4 justify-center sm:justify-start mt-12">
 					<LinkButton
@@ -64,31 +63,31 @@ import BlogPostCardSet from "@leaningtech/astro-theme/components/BlogPostCardSet
 		>
 			<span
 				class="bg-linear-to-r/srgb from-[#446887] to-[#909090] via-[#6386a5] text-transparent bg-clip-text"
-				>CheerpX 1.0</span
+				>See it in action</span
 			>
 		</h1>
 		<p class="text-center text-2xl sm:text-3xl font-light text-stone-300 py-4">
-			All the power of CheerpX 1.0 now available. <br />
-			Want to see it in action? Check out WebVM, now with graphical support.
+			WebVM runs a virtual Linux environment entirely in your browser, powered
+			by CheerpX.
 		</p>
 		<div
 			class="grid grid-cols-3 py-8 text-stone-300 px-2 sm:px-8 md:px-16 lg:px-32 xl:px-28 2xl:px-60"
 		>
 			<div class="text-center hover:text-[#6386a5]">
 				<a href="https://github.com/leaningtech/webvm/forks">
-					<p class="text-2xl font-bold">1.6k+</p>
+					<p class="text-2xl font-bold">3.4k+</p>
 					<p class="text-sm sm:text-lg">Repository forks</p>
 				</a>
 			</div>
 			<div class="text-center hover:text-[#6386a5]">
 				<a href="https://github.com/leaningtech/webvm/stargazers">
-					<p class="text-2xl font-bold">10.7k+</p>
+					<p class="text-2xl font-bold">17.5k+</p>
 					<p class="text-sm sm:text-lg">Stars on GitHub</p>
 				</a>
 			</div>
 			<div class="text-center hover:text-[#6386a5]">
 				<a href={DISCORD_URL}>
-					<p class="text-2xl font-bold">1.3k+</p>
+					<p class="text-2xl font-bold">2.1k+</p>
 					<p class="text-sm sm:text-lg">Discord members</p>
 				</a>
 			</div>
@@ -96,13 +95,14 @@ import BlogPostCardSet from "@leaningtech/astro-theme/components/BlogPostCardSet
 		<div class="flex justify-center items-center gap-4">
 			<LinkButton
 				type="primary-cheerpx"
-				href="/blog/cx-10"
-				label="CheerpX 1.0 blogpost"
+				href="https://webvm.io/alpine.html"
+				label="Try WebVM"
 			/>
 			<LinkButton
 				type="secondary-cheerpx"
-				href="https://webvm.io/alpine.html"
-				label="Try WebVM 2.0"
+				href="https://labs.leaningtech.com/blog/cx-10"
+				target="_blank"
+				label="How CheerpX works"
 			/>
 		</div>
 	</section>
