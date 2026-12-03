@@ -66,7 +66,7 @@ export const products: { [product in Product]: ProductData } = {
 		favicon: baseWithSlash + "cheerpx/favicon.ico",
 		subtitle: "Virtual machines in your web app",
 		description:
-			"CheerpX is a JavaScript library that enables secure client-side execution of x86 binaries on any browser. Coming soon.",
+			"CheerpX is a JavaScript library that enables secure client-side execution of x86 binaries on any browser.",
 		github: "https://github.com/leaningtech/webvm", // TODO
 		repositoryName: "webvm",
 	},
