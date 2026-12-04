@@ -139,6 +139,15 @@ let showcaseref = `https://labs.leaningtech.com/showcase${filterParam}`;
 				cheerpj={product.id === "cheerpj3"}
 			/>
 			{
+				product.id.match("browserpod") && (
+					<Link
+						label="Log in"
+						href="https://console.browserpod.io/"
+						showHoverBg={false}
+					/>
+				)
+			}
+			{
 				product.id.match("cheerpx") && (
 					<Link
 						label="Licensing"
