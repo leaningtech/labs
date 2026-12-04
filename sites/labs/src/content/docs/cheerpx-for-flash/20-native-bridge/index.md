@@ -35,7 +35,7 @@ You then run the image, with the configuration options of your own choosing. The
 
 Although everyone's own Docker environments will differ, and you are at your own discretion to run the image however you may wish to, an example `docker run` command could be:
 
-`docker run -p 28083:28083 --init --rm -v /path/to/harman/binary/ppdeploy/ppfp/:/flash localhost/ppfp_bridge:20261014_prod42`
+`docker run -p 28083:28083 --init --rm -v /path/to/harman/binary/ppdeploy/ppfp/:/flash localhost/ppfp_bridge:<version> --unsafe-dev-config`
 
 Here, we are using a few flags:
 
@@ -45,6 +45,47 @@ Here, we are using a few flags:
 - `-v /path/to/harman/binary/ppdeploy/ppfp/:/flash` is the **most important** flag in the command. To run the Native Bridge, you need to mount a volume with the Harman provided `libHCSFP.so` file inside the container at `/flash`.
 
 Finally, we just run the latest build of the bridge that has been shipped, and loaded into docker.
+
+From version 45, the bridge takes one of two options after the image name:
+
+- `--unsafe-dev-config` starts a bridge for development and testing. It accepts every connection without a token and logs an `unsafe_dev_config` warning at startup. Never use it for a bridge that others can reach.
+- `--config <file>` starts a bridge set up by a configuration file, as described in the next section. Use it for every real deployment.
+
+## What can I set in the configuration file?
+
+The configuration file is a JSON object. Mount it into the container and pass its path with `--config`:
+
+```sh
+docker run -p 28083:28083 --init --rm \
+  -v /path/to/harman/binary/ppdeploy/ppfp/:/flash \
+  -v /path/to/bridge.json:/etc/bridge/config.json:ro \
+  localhost/ppfp_bridge:<version> --config /etc/bridge/config.json
+```
+
+A minimal file only states how connections are authorized:
+
+```json
+{
+	"auth": "none"
+}
+```
+
+These are all the settings:
+
+| Setting              | Value                                                                                                                                                                                       | Default                               |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `auth`               | `"hmac-sha256"` to require a token on every connection, or `"none"` to accept every connection. See [restricting who can connect](#how-do-i-restrict-who-can-connect-to-the-native-bridge). | Required                              |
+| `keyFile`            | The path of the file that holds the token key.                                                                                                                                              | Required with `"auth": "hmac-sha256"` |
+| `port`               | The TCP port the bridge listens on, inside the container.                                                                                                                                   | `28083`                               |
+| `landlock`           | `"strict"`, `"lax"` or `"none"`. See [isolating sessions](#how-are-sessions-isolated-from-each-other).                                                                                      | `"strict"`                            |
+| `maxSessions`        | How many connections are served at the same time. Further connections are rejected with HTTP status 503.                                                                                    | No limit                              |
+| `maxSessionSeconds`  | How long a connection may last before the bridge closes it.                                                                                                                                 | No limit                              |
+| `idleTimeoutSeconds` | How long a connection may go without any message from the browser, which in practice means without user activity, before the bridge closes it.                                              | No limit                              |
+| `maxPayloadBytes`    | The largest WebSocket message the bridge accepts.                                                                                                                                           | `104857600` (100 MiB)                 |
+| `compression`        | `true` or `false`: whether WebSocket messages are compressed.                                                                                                                               | `true`                                |
+| `maxLogValueLength`  | How many characters the log keeps of each value that comes from the client, such as header values and the Flash player's arguments.                                                         | `200`                                 |
+
+`auth` has no default, so that a missing setting cannot silently leave the bridge open. For the same reason the bridge does not start when the file has a setting it does not know or an invalid value: it logs a `config_invalid` event with the reason and exits.
 
 ## How do I configure the Native Bridge?
 
@@ -64,15 +105,32 @@ As long as the URL specified can be reached by CheerpX, your installation of Che
 
 ## How do I restrict who can connect to the Native Bridge?
 
-The browser of every end user must reach the Websockets server, so in most deployments anyone can connect to it. From version 42, the Native Bridge can optionally validate a token on every connection. We recommend enabling it for any bridge reachable from outside a trusted network.
+The browser of every end user must reach the Websockets server, so in most deployments anyone can connect to it. The Native Bridge can validate a token on every connection. We recommend enabling it for any bridge reachable from outside a trusted network.
 
 ### Start the bridge with a key
 
-Choose a long random secret, the **key**, and pass it as the last argument of `docker run`:
+Choose a long random secret, the **key**, and save it in a file. Set `auth` and `keyFile` in the configuration file:
 
-`docker run -p 28083:28083 --init --rm -v /path/to/harman/binary/ppdeploy/ppfp/:/flash localhost/ppfp_bridge:20261014_prod42 <key>`
+```json
+{
+	"auth": "hmac-sha256",
+	"keyFile": "/etc/bridge/key"
+}
+```
 
-Without a key, the bridge accepts every connection, as in previous versions, and logs `no key given, connections are not authenticated` at startup.
+Then mount both files into the container:
+
+```sh
+docker run -p 28083:28083 --init --rm \
+  -v /path/to/harman/binary/ppdeploy/ppfp/:/flash \
+  -v /path/to/bridge.json:/etc/bridge/config.json:ro \
+  -v /path/to/bridge.key:/etc/bridge/key:ro \
+  localhost/ppfp_bridge:<version> --config /etc/bridge/config.json
+```
+
+A newline at the end of the key file is not part of the key. Do not put the key file inside the folder mounted at `/flash`: the Flash players can read that folder.
+
+With `"auth": "none"`, the bridge accepts every connection and its `start` log event has the level `warn`.
 
 ### Generate a token on your server
 
@@ -121,7 +179,7 @@ Add the token to `bridgeURL` as the `token` query parameter:
 
 `<script>window.onload = (event) => { ppInit({ bridgeURL: "wss://myWebsocketServer.mydomain.com/?token=TOKEN_FROM_YOUR_SERVER" }) }</script>`
 
-The bridge checks the token only when the connection opens, so a token only needs to stay valid until the page has loaded the Flash content. Connections with a missing, invalid or expired token are rejected with HTTP status 403.
+The bridge checks the token only when the connection opens, so a token only needs to stay valid until the page has loaded the Flash content. Your server chooses the expiry, so you can make tokens as short-lived as you like. Connections with a missing, invalid or expired token are rejected with HTTP status 403.
 
 ## How do I run the Native Bridge with the least privileges?
 
@@ -135,7 +193,9 @@ docker run --init --rm \
   --read-only -v /tmp \
   --cap-drop=ALL --security-opt=no-new-privileges \
   -v /path/to/harman/binary/ppdeploy/ppfp/:/flash:ro \
-  localhost/ppfp_bridge:<version> <key>
+  -v /path/to/bridge.json:/etc/bridge/config.json:ro \
+  -v /path/to/bridge.key:/etc/bridge/key:ro \
+  localhost/ppfp_bridge:<version> --config /etc/bridge/config.json
 ```
 
 Compared with the basic command, these flags:
@@ -144,7 +204,31 @@ Compared with the basic command, these flags:
 - `--read-only -v /tmp` makes the image's file system read-only, except `/tmp`.
 - `--cap-drop=ALL` removes all Linux capabilities; the bridge listens on an unprivileged port and needs none.
 - `--security-opt=no-new-privileges` prevents any process in the container from gaining privileges.
-- `:ro` mounts the folder with `libHCSFP.so` read-only.
+- `:ro` mounts the folder with `libHCSFP.so`, the configuration file and the key file read-only. The user `nobody` must be able to read all three.
+
+## How are sessions isolated from each other?
+
+Every connection gets its own Flash player process and its own temporary folder, and the bridge only lets a session's own player attach to that session.
+
+From version 45, each player also confines itself with [Landlock](https://docs.kernel.org/userspace-api/landlock.html), a Linux security feature that needs no privileges, before it loads any Flash content. A confined player:
+
+- can write only to its own session's temporary folder, and so cannot read or change the files of another session;
+- can read only the player's own files, the folder mounted at `/flash` and the system libraries, and so cannot read the configuration file or the key file;
+- cannot open or accept TCP connections;
+- cannot inspect or signal the bridge or the other players.
+
+The `landlock` setting chooses what happens when Landlock is not available:
+
+- `"strict"`, the default: the bridge does not start.
+- `"lax"`: players are confined where Landlock is available, and run unconfined, with a warning in the log, where it is not.
+- `"none"`: players are never confined.
+
+Landlock needs:
+
+- Linux 5.13 or later for the file restrictions, 6.7 or later for the TCP restriction and 6.12 or later for the signal restriction. On an older kernel the player applies the restrictions the kernel supports.
+- Docker 20.10.18 or later. Earlier versions block Landlock in their default seccomp profile; with them, use a seccomp profile that allows the `landlock_create_ruleset`, `landlock_add_rule` and `landlock_restrict_self` system calls.
+
+The `start` log event reports the kernel's Landlock version as `landlockAbi`; `0` means that Landlock is not available.
 
 ---
 
