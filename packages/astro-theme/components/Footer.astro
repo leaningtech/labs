@@ -1,10 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
 import {
-	DISCORD_URL,
 	X_URL,
-	GITHUB_URL,
+	BLUESKY_URL,
 	LINKEDIN_URL,
+	DISCORD_URL,
+	GITHUB_URL,
 	RSS_URL,
 } from "../consts";
 import { Image } from "astro:assets";
@@ -168,7 +169,20 @@ const sections: Section[] = [
 		<div
 			class="grid sm:grid-cols-1 md:grid-cols-4 border-t border-bg-800 mt-14 pt-6 gap-6"
 		>
+			<!-- x bluesky linkedin discord github -->
 			<div class="flex items-left gap-3">
+				<a href={X_URL}>
+					<Icon name="simple-icons:x" class="w-5 h-5 hover:text-primary-500" />
+				</a>
+				<a href={BLUESKY_URL}>
+					<Icon
+						name="simple-icons:bluesky"
+						class="w-5 h-5 hover:text-primary-500"
+					/>
+				</a>
+				<a href={LINKEDIN_URL}>
+					<Icon name="mdi:linkedin" class="w-6 h-6 hover:text-primary-500" />
+				</a>
 				<a href={DISCORD_URL}>
 					<Icon
 						name="fa-brands:discord"
@@ -177,12 +191,6 @@ const sections: Section[] = [
 				</a>
 				<a href={GITHUB_URL}>
 					<Icon name="mdi:github" class="w-6 h-6 hover:text-primary-500" />
-				</a>
-				<a href={X_URL}>
-					<Icon name="simple-icons:x" class="w-5 h-5 hover:text-primary-500" />
-				</a>
-				<a href={LINKEDIN_URL}>
-					<Icon name="mdi:linkedin" class="w-6 h-6 hover:text-primary-500" />
 				</a>
 				<a href={RSS_URL} title="Engineering blog RSS feed">
 					<Icon name="mdi:rss" class="w-6 h-6 hover:text-primary-500" />
