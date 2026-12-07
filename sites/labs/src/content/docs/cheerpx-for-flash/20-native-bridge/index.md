@@ -48,7 +48,7 @@ Finally, we just run the latest build of the bridge that has been shipped, and l
 
 From version 45, the bridge takes one of two options after the image name:
 
-- `--unsafe-dev-config` starts a bridge for development and testing. It accepts every connection without a token and logs an `unsafe_dev_config` warning at startup. Never use it for a bridge that others can reach.
+- `--unsafe-dev-config` starts a bridge for development and testing. It accepts every connection without a token, uses `"landlock": "lax"` and the defaults for every other setting, and logs an `unsafe_dev_config` warning at startup. Never use it for a bridge that others can reach.
 - `--config <file>` starts a bridge set up by a configuration file, as described in the next section. Use it for every real deployment.
 
 ## What can I set in the configuration file?
@@ -87,7 +87,9 @@ These are all the settings:
 
 `auth` has no default, so that a missing setting cannot silently leave the bridge open. For the same reason the bridge does not start when the file has a setting it does not know or an invalid value: it logs a `config_invalid` event with the reason and exits.
 
-## How do I configure the Native Bridge?
+The limits are positive integers; leave a limit out of the file to have none. `keyFile` is only accepted together with `"auth": "hmac-sha256"`.
+
+## How do I point CheerpX at the Native Bridge?
 
 Once the Native Bridge is installed, you simply need to tell CheerpX to talk to the Websockets server with one simple flag in the ppInit function. This would make the initial integration:
 
@@ -138,7 +140,7 @@ When your server renders a page that uses the bridge, it generates a short-lived
 
 1. Pick an expiry time, as Unix seconds, a few minutes in the future.
 2. Compute the HMAC-SHA256 of the string `v1.<expiry>`, with the expiry written in decimal, using the key.
-3. Encode the resulting string in hexadecimal
+3. Encode the result in lowercase hexadecimal.
 4. The token is `v1.<expiry>.<hmac>`.
 
 For example, in JavaScript, using the Web Crypto API available in browsers, Node.js 19+, Deno, Bun and Cloudflare Workers:
@@ -202,7 +204,7 @@ Compared with the basic command, these flags:
 
 - `--user 65534:65534` runs the bridge and every Flash player as the unprivileged user `nobody` instead of root.
 - `--read-only -v /tmp` makes the image's file system read-only, except `/tmp`.
-- `--cap-drop=ALL` removes all Linux capabilities; the bridge listens on an unprivileged port and needs none.
+- `--cap-drop=ALL` removes all Linux capabilities; the bridge needs none, as long as `port` is 1024 or higher.
 - `--security-opt=no-new-privileges` prevents any process in the container from gaining privileges.
 - `:ro` mounts the folder with `libHCSFP.so`, the configuration file and the key file read-only. The user `nobody` must be able to read all three.
 

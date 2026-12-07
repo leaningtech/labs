@@ -2,6 +2,11 @@
 title: Changelog
 ---
 
+Version 45 - December 7th, 2026:
+
+- Native Bridge session isolation: each Flash player confines itself with Landlock. See [how sessions are isolated](/cheerpx-for-flash/native-bridge#how-are-sessions-isolated-from-each-other).
+- The Native Bridge command line changed: the bridge now starts with `--config <file>` or `--unsafe-dev-config`. See [how the Native Bridge is installed](/cheerpx-for-flash/native-bridge#how-is-the-native-bridge-installed).
+
 Version 44 - October 21st, 2026:
 
 - Native Bridge: malformed requests can no longer stop the bridge process.
