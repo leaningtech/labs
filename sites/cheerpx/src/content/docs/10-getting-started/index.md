@@ -95,7 +95,7 @@ cx.setConsole(document.getElementById("console"));
 
 ## 5. Run an executable
 
-Executables are started using the the [`run`](/docs/reference/CheerpX.Linux/run) API. Add the following code to the `<script>` tag to run a full-featured shell in your browser.
+Executables are started using the [`run`](/docs/reference/CheerpX.Linux/run) API. Add the following code to the `<script>` tag to run a full-featured shell in your browser.
 
 ```js
 await cx.run("/bin/bash", ["--login"], {

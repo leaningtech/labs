@@ -41,7 +41,7 @@ buildah build -f Dockerfile --dns=none --platform linux/i386 -t cheerpximage
 
 ### 1.3 Create a container from the OCI Image
 
-Now that we have our image, we can build our container
+Now that we have our image, we can build our container.
 
 ```bash
 buildah from --name cheerpxcontainer cheerpximage

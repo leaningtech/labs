@@ -137,7 +137,7 @@ await cx.networkLogin();
 ## Self-hosting Headscale
 
 [Headscale](https://github.com/juanfont/headscale) is an open-source, self-hosted implementation of the Tailscale control server, and is supported by Webvm.
-You can find it's documentation [here](https://headscale.net/stable/)
+You can find its documentation [here](https://headscale.net/stable/)
 
 [controlUrl]: /docs/reference/CheerpX.Linux/create#controlurl
 [authKey]: /docs/reference/CheerpX.Linux/create#authkey
