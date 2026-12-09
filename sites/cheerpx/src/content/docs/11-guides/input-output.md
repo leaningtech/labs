@@ -9,7 +9,7 @@ CheerpX provides two options for handling console input and output: a _built-in_
 
 ### Built-in console
 
-CheerpX comes with a _built-in_ console that mimics traditional console behavior. The _built-in_ console supports standard input and output over a HTML `<pre>` (pre-formatted) element. Keyboard input works provided the element is in focus.
+CheerpX comes with a _built-in_ console that mimics traditional console behavior. The _built-in_ console supports standard input and output over an HTML `<pre>` (pre-formatted) element. Keyboard input works provided the element is in focus.
 
 For more information, visit the [CheerpX console](/docs/reference/CheerpX.Linux/setConsole) reference.
 

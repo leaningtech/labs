@@ -5,13 +5,13 @@ description: Running a 32-bit Statically Linked Executable using CheerpX
 
 import LinkButton from "@leaningtech/astro-theme/components/LinkButton.astro";
 
-This tutorial will guide you through the process of creating a simple 32-bit statically linked Linux executable and running it in a browser using CheerpX. We'll use Docker as an optional method to compile the executable if you're on macOS or another system that cannot directly compile Linux executables. Additionally, we'll configure nginx to serve the necessary files.
+This tutorial will guide you through the process of creating a simple 32-bit statically linked Linux executable and running it in a browser using CheerpX. We'll use Docker as an optional method to compile the executable in case you're on macOS or another system that cannot directly compile Linux executables. Additionally, we'll configure nginx to serve the necessary files.
 
 ## Prerequisites
 
 - **nginx** installed on your system.
 
-During this step-by-step example will be populate the following filesystem structure.
+During this step-by-step example we will be populating the following filesystem structure.
 
 ```
 .
@@ -37,7 +37,7 @@ int main() {
 
 ## 2. Compile a Statically Linked Executable
 
-To compile the C program into a 32-bit statically linked Linux executable, you can use a standard Linux environment if available. If you're on macOS or another system that cannot directly compile Linux executables, you can use Docker to create a suitable Linux environment. Alternatively, you can download a pre-compiled executable from [here](/cheerpx/tutorials/simple-executable/hello_cheerpx). Remember to put it in the root of your project.
+To compile the C program into a 32-bit statically linked Linux executable, you can use a standard Linux environment if available. If you're on macOS or another system that cannot directly compile Linux executables, you can use Docker to create a suitable Linux environment. Alternatively, you can download a [pre-compiled executable](/cheerpx/tutorials/simple-executable/hello_cheerpx). Remember to put it in the root of your project.
 
 In case you have a Linux environment available, the following command can be use to generate a statically linked executable from the source file above. Please note that you might need to install `gcc-multilib` or a similarly named package to support 32-bit compilation.
 
@@ -164,7 +164,7 @@ Open your web browser and navigate to:
 http://localhost:8080
 ```
 
-You should see similar to this:
+You should see something similar to this:
 
 <div class="mx-48">
 	![Screenshot of executable

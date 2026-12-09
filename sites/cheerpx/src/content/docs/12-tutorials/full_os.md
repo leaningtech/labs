@@ -8,7 +8,7 @@ This tutorial will guide you through creating a custom filesystem from scratch a
 ## 1. Create an Ext2 image
 
 We will create an Ext2 image, which will serve as the root filesystem for CheerpX.
-You can build the image by following the [Custom disk images][custom-disk-images] guide, but **Make sure these lines to the end of your dockerfile** so the image has a login user and a root password:
+You can build the image by following the [Custom disk images][custom-disk-images] guide, but **make sure to add these lines to the end of your dockerfile** so that the image has a login user and a root password:
 
 ```dockerfile
 RUN useradd -m user && echo "user:password" | chpasswd
@@ -91,7 +91,7 @@ Make sure the `cheerpXImage.ext2` and the `index.html` files are both in the sam
 
 Add a new `<script>` tag with the `type="module"`. Having the script as a module is convenient to use top-level awaits.
 
-Create a `HttpBytesDevice` from the just created Ext2 image. `OverlayDevice` makes it possible to make changes to the image, that are overlayed and saved in an IndexedDB persisted by the browser.
+Create a `HttpBytesDevice` from the just created Ext2 image. `OverlayDevice` makes it possible to make changes to the image, which are overlayed and saved in an IndexedDB persisted by the browser.
 
 ```html
 <script type="module">

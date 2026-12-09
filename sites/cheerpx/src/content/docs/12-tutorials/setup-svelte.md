@@ -3,7 +3,7 @@ title: CheerpX with NPM
 description: Using CheerpX together with Svelte
 ---
 
-This tutorial will explain how to create a application with Svelte that works together with CheerpX.
+This tutorial will explain how to create an application with Svelte that works together with CheerpX.
 
 ## Step 1: Install Svelte
 
